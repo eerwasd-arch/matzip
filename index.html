@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>전국 맛집 지도 · 5대 리스트 통합</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
@@ -1069,8 +1070,7 @@ function copySummary(id) {
     p.m ? `메뉴: ${p.m}` : '',
     p.a ? `주소: ${p.a}` : '',
     `지도: ${naverUrl(p)}`
-  ].filter(Boolean).join('
-');
+  ].filter(Boolean).join('\n');
   copyText(lines);
 }
 function copyDirectLink(id) {
@@ -1263,8 +1263,7 @@ function renderMoreModal() {
 function copyCompareList() {
   const all = getAllPlaces();
   const txt = userState.compareIds.map(id => all.find(x => x.id === id)).filter(Boolean)
-    .map((p,i) => `${i+1}. ${p.n} (${p.c}) - ${p.m || p.a || p.r}`).join('
-');
+    .map((p,i) => `${i+1}. ${p.n} (${p.c}) - ${p.m || p.a || p.r}`).join('\n');
   copyText(txt);
 }
 
@@ -1287,8 +1286,7 @@ function addCustomPlace() {
 
 function exportFilteredText() {
   const list = getSortedPlaces(getFilteredPlaces());
-  const txt = list.map((p,i) => `${i+1}. ${p.n} [${(p.s||[]).join('·')}] ${p.c} | ${p.m || ''} | ${p.a || p.r}`).join('
-');
+  const txt = list.map((p,i) => `${i+1}. ${p.n} [${(p.s||[]).join('·')}] ${p.c} | ${p.m || ''} | ${p.a || p.r}`).join('\n');
   copyText(txt);
 }
 
@@ -1296,8 +1294,7 @@ function exportFilteredCSV() {
   const list = getSortedPlaces(getFilteredPlaces());
   const rows = [['상호명','출처','카테고리','등급','상태','대표메뉴','주소','위도','경도']];
   list.forEach(p => rows.push([p.n, (p.s||[]).join('/'), p.c, p.g, p.st, p.m, p.a, p.la, p.lo]));
-  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('
-');
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
